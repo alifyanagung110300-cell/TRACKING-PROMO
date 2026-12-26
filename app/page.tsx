@@ -121,12 +121,25 @@ export default async function Home() {
           <h2 className="text-lg font-semibold text-[#5b3a29]">
             Daftar Campaign Terbaru
           </h2>
+          <div className="flex flex-wrap gap-2">
           <Link
-         href="/campaigns/new"
-         className="rounded-lg bg-[#5b3a29] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#4a2f21]"
-       >
-         + Tambah Campaign
-       </Link>
+            href="/tally"
+            className="rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50"
+          >
+            Tally Kasir
+          </Link>
+          <Link
+            href="/tracking"
+            className="rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-700 hover:bg-stone-50"
+          >
+            Input Harian
+          </Link>
+          <Link
+            href="/campaigns/new"
+            className="rounded-lg bg-[#5b3a29] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#4a2f21]"
+          >
+            + Tambah Campaign
+          </Link>
         </div>
 
         {!campaigns || campaigns.length === 0 ? (
