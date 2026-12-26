@@ -12,7 +12,7 @@ export default async function Home() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const { data: profile } = await supabase
+  const { data: profile, error } = await supabase
     .from("profiles")
     .select("full_name, role, is_active")
     .eq("id", user.id)
@@ -32,7 +32,7 @@ export default async function Home() {
       <h1 className="text-2xl font-semibold text-[#5b3a29]">{view?.title ?? "Akun belum aktif"}</h1>
       <p className="mt-1 text-sm text-stone-600">{profile?.full_name || user.email}</p>
       <p className="mt-6 rounded-xl border border-stone-200 bg-white p-5">
-        {view?.info ?? "Hubungi admin untuk mengaktifkan akun Anda."}
+       {view?.info ?? (error ? `Error: ${error.message}` : "Hubungi admin untuk mengaktifkan akun Anda.")}
       </p>
       <form action={logout}>
         <button className="mt-6 rounded-lg border border-stone-300 px-4 py-2">Keluar</button>
