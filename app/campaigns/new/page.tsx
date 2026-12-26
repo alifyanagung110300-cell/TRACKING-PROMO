@@ -2,7 +2,12 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-export default async function NewCampaignPage() {
+export default async function NewCampaignPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const { error: errorMsg } = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -35,7 +40,9 @@ export default async function NewCampaignPage() {
     const end_date = String(formData.get("end_date") || "").trim() || null;
     const status = String(formData.get("status") || "Active");
 
-    if (!name) return;
+    if (!name) {
+      redirect("/campaigns/new?error=" + encodeURIComponent("Nama Campaign wajib diisi"));
+    }
 
     const { error } = await supabase.from("campaigns").insert({
       name,
@@ -48,7 +55,7 @@ export default async function NewCampaignPage() {
     });
 
     if (error) {
-      throw new Error(error.message);
+      redirect("/campaigns/new?error=" + encodeURIComponent(error.message));
     }
 
     redirect("/");
@@ -72,6 +79,12 @@ export default async function NewCampaignPage() {
           ← Kembali
         </Link>
       </div>
+
+      {errorMsg && (
+        <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <strong>Gagal menyimpan:</strong> {errorMsg}
+        </div>
+      )}
 
       <form
         action={createCampaign}
@@ -175,4 +188,4 @@ export default async function NewCampaignPage() {
       </form>
     </main>
   );
-}
+}}
