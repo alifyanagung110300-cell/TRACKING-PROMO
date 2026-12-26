@@ -140,8 +140,8 @@ export default async function Home() {
           >
             + Tambah Campaign
           </Link>
-        </div>
-
+     </div>
+   </div>
         {!campaigns || campaigns.length === 0 ? (
           <p className="mt-4 text-sm text-stone-500">
             Belum ada data campaign di database. Nanti begitu campaign ditambahkan,
