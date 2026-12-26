@@ -73,7 +73,7 @@ export default async function TallyPage({
 
     const { data: existing } = await supabase
       .from("daily_tracking")
-      .select("id, " + key)
+      .select("*")
       .eq("tracking_date", date)
       .maybeSingle();
 
